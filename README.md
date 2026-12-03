@@ -84,6 +84,18 @@ cmake --build build --parallel
 ./build/sen0658_poll --port /dev/ttyUSB0 --once
 ```
 
+### Debian packages
+
+Debian Bookworm and Trixie packages are available for `amd64`, `arm64`, and
+`armhf` on the [GitHub releases page](https://github.com/bareboat-necessities/modbus-wind/releases)
+and through the [EmbarcOS APT repository](https://github.com/EmbarcOS/embarcos-repo-deb/blob/main/docs/debian-apt-setup.md).
+With the matching suite configured, install the reader with
+`sudo apt install sen0658-pc` and run `sen0658_poll --help`.
+
+The `sen0658-pc-src` package installs the Debian source files under
+`/usr/src/sen0658-pc/`. Install `dpkg-dev` and run `dpkg-source -x` with the
+installed `.dsc` path from a writable directory to extract them.
+
 ### OpenWrt routers
 
 The repository includes an OpenWrt package definition and SDK build helper for creating router-native packages. By default, the helper downloads the OpenWrt 24.10.6 SDK for `x86/64`; override the version and target for your router:
@@ -179,16 +191,24 @@ $WIXDR,G,50,LX,LIGHT*58
 
 The workflow in `.github/workflows/build.yml` builds and uploads:
 
-- `sen0658-linux-amd64`: versioned Linux tarball and Debian `.deb` package
-- `sen0658-linux-arm64`: versioned Linux tarball and Debian `.deb` package
+- `sen0658-linux-amd64`: versioned Linux tarball
+- `sen0658-linux-arm64`: versioned Linux tarball
 - `sen0658-windows-amd64`: versioned Windows zip package with `run.bat`
+- `packages-<suite>-<architecture>`: Debian binaries and build provenance
 - `sen0658-openwrt-x86-64`: OpenWrt `.ipk` package for `x86/64`
 - `sen0658-openwrt-armsr-armv8`: OpenWrt `.ipk` package for `armsr/armv8`
 - `sen0658-openwrt-mediatek-filogic`: OpenWrt `.ipk` package for `mediatek/filogic`
 - `sen0658-openwrt-ramips-mt7621`: OpenWrt `.ipk` package for `ramips/mt7621`
 - `sen0658-openwrt-ath79-generic`: OpenWrt `.ipk` package for `ath79/generic`
 
-Tags named `v*` also publish the archives to a GitHub Release, generate a flat APT repository from the Debian packages, generate a flat OpenWrt OPKG package index, update the stable `apt` release with the latest APT metadata, and update the stable `openwrt` release with `.ipk` files plus OPKG metadata. The Linux ARM64 job uses the native GitHub-hosted `ubuntu-24.04-arm` runner.
+Update `debian/changelog` and the release tag in `embarcos-pkg.json` on `main`
+before tagging a new `v*` release. After the six Debian targets pass their
+install tests, CI publishes the binaries, Debian source files, build provenance,
+`debian-packages.json`, and `SHA256SUMS` with the Linux, Windows, and OpenWrt
+archives. Debian versions end with the source commit's `yyyyMMddHHmm` UTC
+timestamp. The upstream `apt` release indexes the Bookworm builds and the
+`openwrt` release continues to publish the OPKG packages and index. Use the
+EmbarcOS APT setup for suite-specific signed indexes.
 
 ## Sample output (windows)
 

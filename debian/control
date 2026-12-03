@@ -1,0 +1,16 @@
+Source: sen0658-pc
+Section: utils
+Priority: optional
+Maintainer: Bareboat Necessities <bareboat-necessities@users.noreply.github.com>
+Build-Depends: cmake, debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/bareboat-necessities/modbus-wind
+
+Package: sen0658-pc
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Modbus RTU reader for the DFRobot SEN0658 weather sensor
+ Read wind, temperature, humidity, pressure and other weather measurements
+ from the SEN0658 RS485 sensor using a serial adapter. Display decoded
+ measurements or stream NMEA 0183 sentences to standard output or over TCP.

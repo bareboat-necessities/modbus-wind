@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "url": "https://github.com/bareboat-necessities/modbus-wind",
+  "release_tag": "v0.3.3",
+  "name": "Modbus Wind",
+  "description": "SEN0658 weather sensor reader with Modbus RTU input and NMEA 0183 output."
+}
